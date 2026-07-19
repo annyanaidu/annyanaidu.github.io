@@ -1,0 +1,217 @@
+---
+// Featured section: Bharatanatyam & Dance. This is the site's flagship
+// section, so it gets a two-column layout (copy + tag highlights on one
+// side, an ornamental inline SVG motif on the other) that collapses to a
+// single column on narrow screens. No client JS, no external assets - the
+// motif below is hand-built SVG using only design-system color tokens so it
+// reads clearly in both light and dark theme.
+
+const highlights = ["Classical", "Stage Performances", "Expressions & Mudras", "Rhythm & Footwork"];
+
+// Twelve evenly spaced petals for the lotus/mandala ring behind the figure.
+const petalAngles = Array.from({ length: 12 }, (_, i) => i * (360 / 12));
+---
+
+<section id="dance" class="section" aria-labelledby="dance-title">
+  <div class="container dance-grid">
+    <div class="dance-content">
+      <p class="section-kicker">On Stage</p>
+      <h2 class="section-title" id="dance-title">Bharatanatyam & Dance</h2>
+
+      <p>
+        Annya trains in Bharatanatyam, one of India's classical dance traditions, building the
+        discipline of adavus (basic steps), the storytelling of abhinaya (expression), and a
+        vocabulary of hand gestures called mudras.
+      </p>
+      <p>
+        She performs at school functions and community events, where rhythm, posture, and
+        expression come together to tell a story - practice that builds focus, grace, and quiet
+        confidence on stage.
+      </p>
+
+      <ul class="dance-tags">
+        {
+          highlights.map((tag) => (
+            <li>
+              <span class="tag">{tag}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="dance-visual">
+      <div class="visual-panel card">
+        <svg
+          class="motif-svg"
+          viewBox="0 0 300 320"
+          aria-hidden="true"
+          focusable="false"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <!-- Ornamental mandala rings -->
+          <circle
+            cx="150"
+            cy="160"
+            r="138"
+            fill="none"
+            stroke="var(--color-secondary)"
+            stroke-opacity="0.25"
+            stroke-width="1.5"
+            stroke-dasharray="2 9"
+          />
+          <circle
+            cx="150"
+            cy="160"
+            r="110"
+            fill="none"
+            stroke="var(--color-tertiary)"
+            stroke-opacity="0.35"
+            stroke-width="1.5"
+            stroke-dasharray="1 7"
+          />
+
+          <!-- Lotus-petal ring -->
+          <g class="petal-ring">
+            {
+              petalAngles.map((angle) => (
+                <ellipse
+                  cx="150"
+                  cy="160"
+                  rx="9"
+                  ry="28"
+                  fill="var(--color-primary)"
+                  fill-opacity="0.12"
+                  transform={`rotate(${angle} 150 160) translate(0 -130)`}
+                />
+              ))
+            }
+          </g>
+
+          <!-- Stage baseline -->
+          <path
+            d="M60,300 Q150,312 240,300"
+            fill="none"
+            stroke="var(--color-border)"
+            stroke-width="2"
+            stroke-dasharray="1 6"
+            stroke-linecap="round"
+          />
+
+          <!-- Fan-pleated skirt, evoking the Aramandi (bent-knee) stance -->
+          <path
+            d="M150,178 L88,212 L104,244 L128,258 L150,263 L172,258 L196,244 L212,212 Z"
+            fill="var(--color-primary)"
+          />
+          <g stroke="var(--color-primary-contrast)" stroke-width="2" stroke-opacity="0.4" stroke-linecap="round">
+            <line x1="150" y1="178" x2="88" y2="212" />
+            <line x1="150" y1="178" x2="128" y2="258" />
+            <line x1="150" y1="178" x2="172" y2="258" />
+            <line x1="150" y1="178" x2="212" y2="212" />
+          </g>
+
+          <!-- Stylized dancer silhouette: raised-arm mudra, bent-knee stance -->
+          <g fill="none" stroke="var(--color-text)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M150,75 L150,100" />
+            <path d="M128,100 L172,100" />
+            <path d="M150,100 L150,178" />
+            <path d="M172,100 L204,78 L224,48" />
+            <path d="M128,100 L96,118 L76,132" />
+            <path d="M86,214 L78,255 L72,288" />
+            <path d="M214,214 L222,255 L228,288" />
+          </g>
+
+          <!-- Gesture halo around the raised mudra hand -->
+          <circle cx="224" cy="48" r="14" fill="none" stroke="var(--color-secondary)" stroke-width="2" stroke-opacity="0.5" />
+
+          <!-- Head, hands, feet -->
+          <circle cx="150" cy="58" r="17" fill="var(--color-text)" />
+          <circle cx="224" cy="48" r="9" fill="var(--color-text)" />
+          <circle cx="76" cy="132" r="9" fill="var(--color-text)" />
+          <ellipse cx="70" cy="292" rx="16" ry="7" fill="var(--color-text)" transform="rotate(-12 70 292)" />
+          <ellipse cx="230" cy="292" rx="16" ry="7" fill="var(--color-text)" transform="rotate(12 230 292)" />
+
+          <!-- Anklet bells (ghungroo) -->
+          <g fill="var(--color-tertiary)">
+            <circle cx="76" cy="282" r="2.2" />
+            <circle cx="72" cy="286" r="2.2" />
+            <circle cx="68" cy="282" r="2.2" />
+            <circle cx="224" cy="282" r="2.2" />
+            <circle cx="228" cy="286" r="2.2" />
+            <circle cx="232" cy="282" r="2.2" />
+          </g>
+        </svg>
+
+        <p class="visual-caption">Rhythm, gesture, and story - told through the body.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Mobile-first single column; the visual panel follows the copy in
+     source order so it reads sensibly with no CSS at all. */
+  .dance-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .dance-content p {
+    color: var(--color-text-muted);
+    max-width: 60ch;
+    margin-top: var(--space-sm);
+  }
+
+  .dance-content p:first-of-type {
+    margin-top: 0;
+  }
+
+  .dance-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    margin-top: var(--space-md);
+  }
+
+  .dance-visual {
+    display: flex;
+    justify-content: center;
+  }
+
+  .visual-panel {
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+    text-align: center;
+    background-color: var(--color-surface);
+  }
+
+  .motif-svg {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .visual-caption {
+    font-size: var(--font-size-sm);
+    font-style: italic;
+    color: var(--color-text-muted);
+  }
+
+  /* Two columns on wide screens: copy on the left, the ornamental panel
+     on the right, vertically centered against each other. */
+  @media (min-width: 860px) {
+    .dance-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: var(--space-2xl);
+    }
+
+    .dance-content p {
+      margin-top: var(--space-md);
+    }
+  }
+</style>

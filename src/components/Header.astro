@@ -1,0 +1,237 @@
+---
+// Sticky site header: brand link, section nav, mobile menu toggle, and the
+// dark-mode toggle button. The actual "avoid a flash of the wrong theme"
+// logic lives in BaseLayout.astro's <head> (it must run before first paint);
+// this component only needs to react to clicks and keep localStorage in
+// sync once the page is interactive.
+const navLinks = [
+  { href: "#about", label: "About" },
+  { href: "#sports", label: "Sports" },
+  { href: "#dance", label: "Dance" },
+  { href: "#art", label: "Art" },
+  { href: "#music", label: "Music" },
+  { href: "#mun", label: "MUN" },
+  { href: "#podcast", label: "Podcast" },
+];
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#home" class="logo">Annya S</a>
+
+    <button
+      type="button"
+      class="nav-toggle"
+      id="nav-toggle"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+      aria-label="Open menu"
+    >
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+    </button>
+
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <ul class="nav-links">
+        {
+          navLinks.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <button
+      type="button"
+      class="theme-toggle"
+      id="theme-toggle"
+      aria-pressed="false"
+      aria-label="Switch to dark mode"
+    >
+      <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+    </button>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    height: var(--header-height);
+  }
+
+  .logo {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  .nav-links a {
+    color: var(--color-text);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+  }
+
+  .nav-links a:hover {
+    color: var(--color-primary);
+  }
+
+  /* Hamburger menu button - hidden on wide screens, shown once the nav
+     links would no longer comfortably fit in the header. */
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+
+  .nav-toggle-bar {
+    display: block;
+    width: 1.25rem;
+    height: 2px;
+    background-color: var(--color-text);
+    border-radius: var(--radius-full);
+  }
+
+  .theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-md);
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .theme-toggle:hover {
+    background-color: var(--color-bg);
+  }
+
+  @media (max-width: 760px) {
+    .nav-toggle {
+      display: flex;
+    }
+
+    .nav {
+      position: absolute;
+      top: var(--header-height);
+      left: 0;
+      right: 0;
+      background-color: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .nav-links {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .nav-links li {
+      width: 100%;
+    }
+
+    .nav-links a {
+      display: block;
+      padding: var(--space-xs) 0;
+    }
+
+    /* Collapsed by default on small screens; JS toggles this class. */
+    .nav:not(.is-open) {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Mobile nav toggle: purely presentational, no external state.
+  const navToggle = document.getElementById("nav-toggle");
+  const nav = document.getElementById("primary-nav");
+
+  if (navToggle && nav) {
+    navToggle.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+      navToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+    });
+
+    // Close the mobile menu after a link is followed.
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+        navToggle.setAttribute("aria-label", "Open menu");
+      });
+    });
+  }
+
+  // Dark mode toggle. The initial theme is already applied by the inline
+  // script in BaseLayout.astro's <head>; this only handles user clicks and
+  // keeps localStorage + button state in sync from that point on.
+  const THEME_STORAGE_KEY = "theme";
+  const themeToggle = document.getElementById("theme-toggle");
+  const themeIcon = themeToggle?.querySelector(".theme-toggle-icon");
+
+  function reflectTheme(theme: string) {
+    if (themeIcon) {
+      themeIcon.textContent = theme === "dark" ? "☀️" : "🌙";
+    }
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+      themeToggle.setAttribute(
+        "aria-label",
+        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+      );
+    }
+  }
+
+  const initialTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  reflectTheme(initialTheme);
+
+  themeToggle?.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    const next = current === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, next);
+    } catch {
+      // localStorage unavailable (private browsing, disabled storage).
+      // The theme still applies for this page view, it just won't persist.
+    }
+    reflectTheme(next);
+  });
+</script>

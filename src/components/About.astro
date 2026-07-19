@@ -1,0 +1,81 @@
+---
+// About section: a short, privacy-safe bio plus a row of quick facts.
+// Only her name, school, city, and interests are shown here - no contact
+// details, family names, or specific locality, per the site's privacy rules
+// for a minor's public portfolio.
+const quickFacts: string[] = [
+  "Grade 10",
+  "Genius Global School",
+  "Bengaluru",
+  "Sports",
+  "Bharatanatyam",
+  "Art",
+  "Music",
+];
+---
+
+<section id="about" class="section">
+  <div class="container">
+    <p class="section-kicker">About</p>
+    <h2 class="section-title">A quick introduction</h2>
+
+    <div class="about-body">
+      <p class="about-bio">
+        Annya is a 10th-standard student at Genius Global School, Bengaluru, who believes life is best lived
+        in motion. Whether she's sprinting across a court, striking a pose mid-Bharatanatyam performance,
+        sketching in a notebook, or picking out a tune, she brings the same curiosity and energy to everything
+        she tries. A well-rounded student at heart, she's always looking for the next skill to learn or stage
+        to step onto.
+      </p>
+
+      <div class="about-facts-block">
+        <h3 class="sr-only">Quick facts</h3>
+        <ul class="about-facts">
+          {
+            quickFacts.map((fact) => (
+              <li>
+                <span class="chip">{fact}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+
+  .about-bio {
+    max-width: 65ch;
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-relaxed);
+    color: var(--color-text);
+  }
+
+  .about-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+  }
+
+  /* Visually hidden but still announced by screen readers: gives the quick
+     facts list an accessible name without adding a visible heading that
+     would duplicate the section title. Scoped to this component only. */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>

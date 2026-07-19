@@ -1,0 +1,80 @@
+---
+// Site footer. Social/podcast links are placeholders only (href="#") until
+// Annya's actual profiles exist - each is labeled "(coming soon)" so it
+// never reads as a broken or misleading link. No contact form or email
+// address belongs here (see privacy constraints for this site).
+const year = new Date().getFullYear();
+
+const placeholderLinks = [
+  { label: "Podcast", note: "coming soon" },
+  { label: "Instagram", note: "coming soon" },
+  { label: "YouTube", note: "coming soon" },
+];
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-brand">Annya S</p>
+
+    <ul class="footer-links">
+      {
+        placeholderLinks.map((link) => (
+          <li>
+            <a href="#" class="footer-link" aria-disabled="true">
+              {link.label} <span class="footer-link-note">({link.note})</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="footer-copyright">Copyright (c) {year} Annya S. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    padding-block: var(--space-lg);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+    text-align: center;
+  }
+
+  .footer-brand {
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-md);
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-md);
+  }
+
+  .footer-link {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    cursor: default;
+  }
+
+  .footer-link:hover {
+    color: var(--color-text);
+  }
+
+  .footer-link-note {
+    font-size: var(--font-size-xs);
+  }
+
+  .footer-copyright {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+</style>

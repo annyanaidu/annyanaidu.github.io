@@ -1,0 +1,64 @@
+---
+// Shared HTML shell for every page. Wraps page content (passed via <slot />)
+// with the sticky Header and the Footer, and owns everything that must live
+// in <head>: meta tags, favicon, the global stylesheet, and the theme-init
+// script that prevents a flash of the wrong color scheme on load.
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!--
+      Theme-init script: must run synchronously, before the browser paints
+      anything, so the correct theme is already set on <html data-theme="...">
+      by the time CSS is applied. This is why it is `is:inline` (Astro will
+      not defer, bundle, or move it) and placed as early as possible in
+      <head>, ahead of the stylesheet import below.
+      Priority: a saved localStorage choice, then the OS/browser
+      prefers-color-scheme, defaulting to light.
+    -->
+    <script is:inline>
+      (function () {
+        var STORAGE_KEY = "theme";
+        var theme = null;
+        try {
+          theme = localStorage.getItem(STORAGE_KEY);
+        } catch (e) {
+          theme = null;
+        }
+        if (theme !== "light" && theme !== "dark") {
+          theme =
+            window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        }
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

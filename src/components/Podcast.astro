@@ -1,0 +1,45 @@
+---
+// Podcast section: introduces Annya's podcasting interests with placeholder CTA
+---
+
+<section id="podcast" class="section">
+  <div class="container">
+    <p class="section-kicker">On Air</p>
+    <div class="header-with-icon">
+      <h2 class="section-title">Podcast</h2>
+      <svg class="section-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Microphone -->
+        <path d="M 20 6 L 16 11 L 16 18 Q 16 23 20 25 Q 24 23 24 18 L 24 11 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <rect x="18" y="25" width="4" height="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="20" y1="31" x2="20" y2="34" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M 14 16 Q 12 16 12 20 Q 12 26 20 28 Q 28 26 28 20 Q 28 16 26 16" fill="none" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+      </svg>
+    </div>
+    <p>
+      Annya is into podcasting.
+    </p>
+    <div class="cta-container">
+      <a href="#" class="btn btn-outline">Listen - coming soon</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .header-with-icon {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-md);
+  }
+
+  .section-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    color: var(--color-secondary);
+  }
+
+  .cta-container {
+    margin-top: var(--space-lg);
+  }
+</style>

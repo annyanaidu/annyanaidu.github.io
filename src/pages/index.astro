@@ -1,0 +1,28 @@
+---
+// Sprint 3: wires the eight section components into the page, in the same
+// order as the Header nav (Hero -> About -> Sports -> Dance -> Art -> Music
+// -> MUN -> Podcast). BaseLayout supplies the sticky Header and Footer.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+import Sports from "../components/Sports.astro";
+import Dance from "../components/Dance.astro";
+import Art from "../components/Art.astro";
+import Music from "../components/Music.astro";
+import Mun from "../components/Mun.astro";
+import Podcast from "../components/Podcast.astro";
+---
+
+<BaseLayout
+  title="Annya S - Portfolio"
+  description="Personal portfolio of Annya S, a 10th-standard student at Genius Global School, Bengaluru."
+>
+  <Hero />
+  <About />
+  <Sports />
+  <Dance />
+  <Art />
+  <Music />
+  <Mun />
+  <Podcast />
+</BaseLayout>

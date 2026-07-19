@@ -1,0 +1,172 @@
+---
+// Hero section: the first thing a visitor sees. A big stylized name, a
+// three-word tagline, a one-line intro, two calls to action, and a small
+// bouncing scroll cue. The soft background blobs are purely decorative
+// (aria-hidden) and are built only from the shared accent tokens - no new
+// colors, no images, no external assets.
+---
+
+<section id="home" class="section hero">
+  <div class="hero-shape hero-shape-a" aria-hidden="true"></div>
+  <div class="hero-shape hero-shape-b" aria-hidden="true"></div>
+  <div class="hero-shape hero-shape-c" aria-hidden="true"></div>
+
+  <div class="container hero-inner">
+    <p class="section-kicker">Welcome</p>
+    <h1 class="hero-name">Annya S</h1>
+    <p class="hero-tagline">Athlete • Bharatanatyam Dancer • Student</p>
+    <p class="hero-lead">
+      An energetic 10th-grader from Bengaluru who loves the court, the stage, and everything in between.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#about" class="btn btn-primary">Get to know me</a>
+      <a href="#sports" class="btn btn-outline">See my sports</a>
+    </div>
+
+    <a href="#about" class="hero-scroll-cue" aria-label="Scroll to the About section">
+      <span class="hero-scroll-cue-icon" aria-hidden="true">↓</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: calc(100vh - var(--header-height));
+    overflow: hidden;
+  }
+
+  /* Decorative gradient blobs. .hero has overflow: hidden above, so even
+     shapes positioned partly outside the section box stay clipped and
+     never cause horizontal scroll on narrow viewports. */
+  .hero-shape {
+    position: absolute;
+    z-index: 0;
+    border-radius: var(--radius-full);
+    filter: blur(48px);
+    pointer-events: none;
+  }
+
+  .hero-shape-a {
+    top: -10%;
+    right: -8%;
+    width: clamp(180px, 32vw, 340px);
+    height: clamp(180px, 32vw, 340px);
+    background-color: var(--color-tertiary);
+    opacity: 0.35;
+    animation: hero-drift-a 10s ease-in-out infinite;
+  }
+
+  .hero-shape-b {
+    bottom: -14%;
+    left: -10%;
+    width: clamp(200px, 36vw, 380px);
+    height: clamp(200px, 36vw, 380px);
+    background-color: var(--color-secondary);
+    opacity: 0.22;
+    animation: hero-drift-b 13s ease-in-out infinite;
+  }
+
+  .hero-shape-c {
+    top: 55%;
+    left: 60%;
+    width: clamp(140px, 22vw, 240px);
+    height: clamp(140px, 22vw, 240px);
+    background-color: var(--color-primary);
+    opacity: 0.16;
+    transform: translate(-50%, -50%);
+  }
+
+  @keyframes hero-drift-a {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-12px, 10px); }
+  }
+
+  @keyframes hero-drift-b {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(10px, -12px); }
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .hero-name {
+    font-size: clamp(2.75rem, 9vw, var(--font-size-5xl));
+    line-height: var(--line-height-tight);
+    margin-bottom: var(--space-sm);
+    /* Playful gradient headline built from the two accent colors that are
+       documented in global.css as safe for direct text use (4.5:1+ against
+       the page background in both themes). Fallback color keeps the name
+       readable if background-clip: text is ever unsupported. */
+    color: var(--color-primary);
+    background-image: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-tagline {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-sm);
+  }
+
+  .hero-lead {
+    max-width: 52ch;
+    margin-inline: auto;
+    font-size: var(--font-size-md);
+    color: var(--color-text-muted);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-sm);
+    margin-top: var(--space-lg);
+  }
+
+  .hero-scroll-cue {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-top: var(--space-xl);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .hero-scroll-cue:hover {
+    color: var(--color-secondary);
+    border-color: var(--color-secondary);
+  }
+
+  .hero-scroll-cue-icon {
+    display: inline-flex;
+    font-size: var(--font-size-lg);
+    line-height: 1;
+    animation: hero-bounce 1.6s ease-in-out infinite;
+  }
+
+  @keyframes hero-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  @media (max-width: 480px) {
+    .hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+</style>

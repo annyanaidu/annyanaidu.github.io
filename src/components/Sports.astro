@@ -1,0 +1,213 @@
+---
+// Featured Sports section. Five sport cards, each with a hand-drawn inline
+// SVG icon (no emoji, no icon library) so every icon's color tracks the
+// current theme through currentColor set on its accent-colored badge.
+// Content is limited to interests and general participation per the site's
+// privacy constraints for a minor - no specific medals, scores, tournament
+// names, dates, or results are claimed anywhere in this section.
+---
+
+<section id="sports" class="section">
+  <div class="container">
+    <p class="section-kicker">On the Field</p>
+    <h2 class="section-title">Sports & Athletics</h2>
+    <p class="sports-intro">
+      Annya is a competitive, high-energy team player who loves the rush of a match more than
+      the sideline. Whether it is a court game or the track, she shows up ready to run, raid,
+      and rally.
+    </p>
+
+    <ul class="card-grid">
+      <li class="card sport-card">
+        <div class="icon-badge icon-badge--primary">
+          <svg
+            viewBox="0 0 48 48"
+            width="48"
+            height="48"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="24" cy="24" r="16" />
+            <line x1="24" y1="8" x2="24" y2="40" stroke-width="2" />
+            <line x1="8" y1="24" x2="40" y2="24" stroke-width="2" />
+            <path d="M16 9 Q24 24 16 39" stroke-width="2" />
+            <path d="M32 9 Q24 24 32 39" stroke-width="2" />
+          </svg>
+        </div>
+        <h3>Basketball</h3>
+        <p>Fast breaks, sharp passes, and constant on-court communication.</p>
+      </li>
+
+      <li class="card sport-card">
+        <div class="icon-badge icon-badge--secondary">
+          <svg
+            viewBox="0 0 48 48"
+            width="48"
+            height="48"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="18" cy="10" r="4" fill="currentColor" stroke="none" />
+            <line x1="18" y1="14" x2="24" y2="26" />
+            <path d="M24 26 L34 32 L30 42" fill="none" />
+            <path d="M24 26 L12 31 L8 41" fill="none" />
+            <line x1="20" y1="16" x2="5" y2="13" />
+            <line x1="22" y1="18" x2="31" y2="11" />
+          </svg>
+        </div>
+        <h3>Kabaddi</h3>
+        <p>A raider's game of breath, balance, and a well-timed tag.</p>
+      </li>
+
+      <li class="card sport-card">
+        <div class="icon-badge icon-badge--tertiary">
+          <svg
+            viewBox="0 0 48 48"
+            width="48"
+            height="48"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <line x1="6" y1="34" x2="42" y2="34" />
+            <line x1="6" y1="28" x2="6" y2="34" />
+            <line x1="42" y1="28" x2="42" y2="34" />
+            <circle cx="32" cy="14" r="6" fill="currentColor" stroke="none" />
+            <path d="M10 27 Q20 11 29 9" fill="none" stroke-dasharray="1 5" />
+          </svg>
+        </div>
+        <h3>Throwball</h3>
+        <p>Reading the court, timing the catch, and firing it back over the net.</p>
+      </li>
+
+      <li class="card sport-card">
+        <div class="icon-badge icon-badge--primary">
+          <svg
+            viewBox="0 0 48 48"
+            width="48"
+            height="48"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="24" y1="6" x2="24" y2="42" stroke-width="3" />
+            <line x1="18" y1="42" x2="30" y2="42" stroke-width="3" />
+            <path d="M8 14 L24 24 L8 34" fill="none" />
+            <path d="M8 34 L13 31" />
+            <path d="M8 34 L12 39" />
+          </svg>
+        </div>
+        <h3>Kho Kho</h3>
+        <p>Quick pivots and a sharp eye for the chase around the pole.</p>
+      </li>
+
+      <li class="card sport-card">
+        <div class="icon-badge icon-badge--secondary">
+          <svg
+            viewBox="0 0 48 48"
+            width="48"
+            height="48"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="14" cy="8" r="4" fill="currentColor" stroke="none" />
+            <line x1="14" y1="12" x2="22" y2="24" />
+            <path d="M22 24 L34 26 L40 34" fill="none" />
+            <path d="M22 24 L16 32 L20 42" fill="none" />
+            <line x1="16" y1="14" x2="4" y2="18" />
+            <line x1="2" y1="17" x2="9" y2="19" stroke-width="4" />
+            <line x1="18" y1="16" x2="26" y2="10" />
+            <line x1="30" y1="19" x2="37" y2="19" stroke-width="2" />
+            <line x1="30" y1="25" x2="38" y2="25" stroke-width="2" />
+          </svg>
+        </div>
+        <h3>Relay</h3>
+        <p>The baton hand-off and the sprint that follows - team speed, one leg at a time.</p>
+      </li>
+    </ul>
+
+    <p class="sports-closer">
+      She looks forward to inter-school sports days and enjoys the team spirit that comes with
+      training and competing alongside her squad.
+    </p>
+  </div>
+</section>
+
+<style>
+  .sports-intro {
+    max-width: 65ch;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-lg);
+  }
+
+  .sport-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+
+  .sport-card h3 {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--space-3xs);
+  }
+
+  .sport-card p {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+  }
+
+  /* .icon-badge - circular accent-colored backdrop behind each inline SVG.
+     Sizes are hardcoded px because the design system has no icon/avatar
+     size token; the circle is sized to comfortably frame a 48px icon. */
+  .icon-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    border-radius: var(--radius-full);
+    flex-shrink: 0;
+  }
+
+  /* Each variant pairs an accent background with its matching *-contrast
+     token, per the design system's accent-as-background rule. The SVG
+     icons use stroke/fill="currentColor", so they inherit this color and
+     stay visible against their badge in both light and dark themes. */
+  .icon-badge--primary {
+    background-color: var(--color-primary);
+    color: var(--color-primary-contrast);
+  }
+
+  .icon-badge--secondary {
+    background-color: var(--color-secondary);
+    color: var(--color-secondary-contrast);
+  }
+
+  .icon-badge--tertiary {
+    background-color: var(--color-tertiary);
+    color: var(--color-tertiary-contrast);
+  }
+
+  .sports-closer {
+    margin-top: var(--space-xl);
+    color: var(--color-text-muted);
+  }
+</style>

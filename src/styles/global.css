@@ -1,0 +1,388 @@
+/*
+  ============================================================================
+  ANNYA S PORTFOLIO - GLOBAL DESIGN SYSTEM
+  ============================================================================
+  This file is the single source of styling truth for the whole site.
+  Downstream section components (Hero, About, Sports, Dance, Art, Music,
+  MUN, Podcast) must build on the custom properties and utility classes
+  defined here instead of inventing new colors, spacing, or one-off classes.
+
+  Structure of this file:
+    1. Design tokens - light theme (:root)
+    2. Design tokens - dark theme override (:root[data-theme="dark"])
+    3. Base reset and defaults
+    4. Accessibility (focus-visible, reduced motion, smooth scroll)
+    5. Reusable utility classes (.container, .section, .card, .btn, .tag, ...)
+
+  Theming model:
+    The color, radius, spacing and type tokens below are CSS custom
+    properties. Dark mode is applied by setting data-theme="dark" on the
+    <html> element (done by the inline script in Header.astro before first
+    paint, so there is no flash of the wrong theme). All components should
+    read colors through var(--color-*) so both themes stay in sync
+    automatically.
+
+  Accent color trade-off (read before changing accent hex values):
+    --color-primary and --color-secondary are saturated enough to give a
+    text-contrast ratio of 4.5:1 or better against white in BOTH themes, so
+    they intentionally use the SAME hex value in light and dark mode. Only
+    background/surface/text/border/shadow tokens change between themes.
+    This keeps the brand accents visually consistent across themes and
+    keeps this contract simple to hold in your head. --color-tertiary is a
+    bright yellow that only reaches safe contrast with DARK text, so
+    --color-tertiary-contrast is pinned to a fixed dark ink color in both
+    themes (it does not flip to the light theme's near-white text color).
+    Prefer using accent colors as backgrounds (buttons, chips, tags, borders)
+    paired with their matching *-contrast token. Avoid using an accent color
+    as body-copy text directly on the page background: contrast there is
+    only guaranteed for large/bold headings, not for small paragraph text.
+  ============================================================================
+*/
+
+/* ----------------------------------------------------------------------- */
+/* 1. Design tokens - LIGHT theme (default)                                */
+/* ----------------------------------------------------------------------- */
+:root {
+  /* Color - surfaces & text */
+  --color-bg: #fffbf5;
+  --color-surface: #ffffff;
+  --color-text: #201a2b;
+  --color-text-muted: #6b6478;
+  --color-border: #ece4f0;
+
+  /* Color - vibrant accents (see trade-off note above) */
+  --color-primary: #e03131; /* warm accent - coral/red */
+  --color-primary-contrast: #ffffff;
+  --color-secondary: #1971c2; /* cool accent - sky blue */
+  --color-secondary-contrast: #ffffff;
+  --color-tertiary: #ffd43b; /* bright accent - sunny gold */
+  --color-tertiary-contrast: #201a2b; /* fixed dark ink, same in both themes */
+
+  /* Focus ring uses the cool accent for visible, accessible focus outlines */
+  --color-focus-ring: var(--color-secondary);
+
+  /* Shadows tuned for a light surface */
+  --shadow-color: 20 20 43; /* r g b, used with rgb(var(--shadow-color) / alpha) */
+  --shadow-sm: 0 1px 2px rgb(var(--shadow-color) / 0.06), 0 1px 1px rgb(var(--shadow-color) / 0.04);
+  --shadow-md: 0 8px 24px rgb(var(--shadow-color) / 0.1);
+  --shadow-lg: 0 16px 40px rgb(var(--shadow-color) / 0.16);
+
+  /* Typography - font stacks (system fonts only, no external font loading) */
+  --font-family-base: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji";
+  --font-family-heading: var(--font-family-base);
+
+  /* Typography - modular type scale */
+  --font-size-xs: 0.75rem; /* 12px */
+  --font-size-sm: 0.875rem; /* 14px */
+  --font-size-base: 1rem; /* 16px */
+  --font-size-md: 1.125rem; /* 18px */
+  --font-size-lg: 1.25rem; /* 20px */
+  --font-size-xl: 1.5rem; /* 24px */
+  --font-size-2xl: 1.875rem; /* 30px */
+  --font-size-3xl: 2.25rem; /* 36px */
+  --font-size-4xl: 3rem; /* 48px */
+  --font-size-5xl: 3.75rem; /* 60px */
+
+  --line-height-tight: 1.15;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.7;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 600;
+  --font-weight-bold: 800;
+
+  /* Spacing scale */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Border radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 999px;
+
+  /* Layout rhythm */
+  --content-max-width: 1120px;
+  --section-padding-y: clamp(3rem, 6vw, 6rem);
+  --header-height: 4.5rem;
+}
+
+/* ----------------------------------------------------------------------- */
+/* 2. Design tokens - DARK theme override                                  */
+/* ----------------------------------------------------------------------- */
+:root[data-theme="dark"] {
+  --color-bg: #181521;
+  --color-surface: #221e30;
+  --color-text: #f5f1fa;
+  --color-text-muted: #b3abc4;
+  --color-border: #3a3450;
+
+  /* Accent hues stay the same as light mode, see trade-off note above */
+  --color-primary: #e03131;
+  --color-primary-contrast: #ffffff;
+  --color-secondary: #1971c2;
+  --color-secondary-contrast: #ffffff;
+  --color-tertiary: #ffd43b;
+  --color-tertiary-contrast: #201a2b;
+
+  --color-focus-ring: var(--color-secondary);
+
+  /* Shadows tuned for a dark surface - plain black reads better than a
+     tinted shadow once the surface itself is already dark. */
+  --shadow-color: 0 0 0;
+  --shadow-sm: 0 1px 2px rgb(var(--shadow-color) / 0.4);
+  --shadow-md: 0 8px 24px rgb(var(--shadow-color) / 0.45);
+  --shadow-lg: 0 16px 40px rgb(var(--shadow-color) / 0.55);
+}
+
+/* ----------------------------------------------------------------------- */
+/* 3. Base reset and defaults                                              */
+/* ----------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  min-height: 100vh;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+}
+
+h1 {
+  font-size: var(--font-size-4xl);
+}
+
+h2 {
+  font-size: var(--font-size-3xl);
+}
+
+h3 {
+  font-size: var(--font-size-2xl);
+}
+
+p {
+  color: var(--color-text);
+}
+
+a {
+  color: var(--color-secondary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+/* ----------------------------------------------------------------------- */
+/* 4. Accessibility - focus-visible, reduced motion                        */
+/* ----------------------------------------------------------------------- */
+:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ----------------------------------------------------------------------- */
+/* 5. Reusable utility classes                                             */
+/* ----------------------------------------------------------------------- */
+
+/* .container - centered max-width content wrapper. Wrap section content
+   in this so everything lines up on one shared content column. */
+.container {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-md);
+}
+
+/* .section - vertical rhythm for every full-width page section. Give every
+   <section> this class (plus an id matching its nav anchor). scroll-margin-top
+   keeps the sticky header from covering the section heading when a nav link
+   is followed. */
+.section {
+  padding-block: var(--section-padding-y);
+  scroll-margin-top: var(--header-height);
+}
+
+/* .section-kicker - small eyebrow label shown above a .section-title,
+   e.g. "WHAT I DO" or "MY SPORTS". Use the accent color to add color
+   variety between sections. */
+.section-kicker {
+  display: inline-block;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: var(--space-xs);
+}
+
+/* .section-title - the main heading for a section, used after a
+   .section-kicker. */
+.section-title {
+  font-size: var(--font-size-3xl);
+  margin-bottom: var(--space-md);
+}
+
+/* .card - a surface panel for grouping related content (an activity, an
+   award, a podcast episode, etc). */
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-md);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* .card-grid - responsive grid for laying out multiple .card elements.
+   Cards auto-fit down to a single column on narrow screens. */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-md);
+}
+
+/* .btn - base button/link style. Combine with a modifier below.
+   Works on both <a> and <button> elements. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  border: 2px solid transparent;
+  border-radius: var(--radius-full);
+  padding: var(--space-xs) var(--space-lg);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* .btn-primary - solid, high-emphasis call to action. */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-primary-contrast);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* .btn-secondary - solid, cool-toned alternative to .btn-primary for a
+   second call to action in the same area. */
+.btn-secondary {
+  background-color: var(--color-secondary);
+  color: var(--color-secondary-contrast);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* .btn-outline - low-emphasis button: transparent fill, colored border.
+   Use for placeholder/"coming soon" links (e.g. podcast, socials). */
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.btn-outline:hover {
+  border-color: var(--color-secondary);
+}
+
+/* .tag / .chip - small pill label for a skill, category, or metadata tag
+   (e.g. "U-14 State Champion", "Episode 3"). Both classes are equivalent;
+   .chip is provided as an alias so either reads naturally in markup. */
+.tag,
+.chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-tertiary-contrast);
+  background-color: var(--color-tertiary);
+  border-radius: var(--radius-full);
+  padding: var(--space-3xs) var(--space-sm);
+  line-height: var(--line-height-normal);
+}

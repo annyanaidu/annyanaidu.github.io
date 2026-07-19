@@ -1,0 +1,53 @@
+---
+// Music section: highlights Annya's love for music and varied listening
+---
+
+<section id="music" class="section">
+  <div class="container">
+    <p class="section-kicker">Sound</p>
+    <div class="header-with-icon">
+      <h2 class="section-title">Music</h2>
+      <svg class="section-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Musical note -->
+        <circle cx="12" cy="28" r="3" fill="currentColor"/>
+        <rect x="14" y="12" width="1.5" height="16" fill="currentColor"/>
+        <path d="M 28 18 Q 20 14 15 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="28" cy="24" r="3" fill="currentColor"/>
+        <rect x="29.5" y="8" width="1.5" height="16" fill="currentColor"/>
+        <path d="M 28 18 Q 22 15 17 17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <p>
+      Annya loves music and listens to everything depending on her mood.
+    </p>
+    <div class="tags-container">
+      <span class="tag">Upbeat</span>
+      <span class="tag">Calm</span>
+      <span class="tag">Focus</span>
+      <span class="tag">Feel-good</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .header-with-icon {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-md);
+  }
+
+  .section-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    color: var(--color-secondary);
+  }
+
+  .tags-container {
+    display: flex;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+    margin-top: var(--space-md);
+  }
+</style>
