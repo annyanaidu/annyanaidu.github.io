@@ -28,6 +28,9 @@ jobs:
       # separate actions/upload-pages-artifact step is needed.
       - name: Install, build, and upload the Astro site
         uses: withastro/action@v3
+        with:
+          # Astro 7 requires Node >=22.12; the action defaults to Node 20.
+          node-version: 22
 
   deploy:
     needs: build
